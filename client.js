@@ -162,6 +162,8 @@ window.__ModuleLoader__.load({
     const CSS = `
 html[data-dsh-gruvbox]{color-scheme:dark}
 html[data-dsh-gruvbox] ::selection{background:rgba(189,111,62,.55);color:#fbf1c7}
+html[data-dsh-gruvbox] strong,
+html[data-dsh-gruvbox] b{font-weight:700!important}
 html[data-dsh-gruvbox] body{
   --dsw-alias-markdown-code-block:color-mix(in srgb,var(--dsw-alias-bg-base) 84%,#000);
   --dsw-alias-markdown-inline-code:color-mix(in srgb,var(--dsw-alias-bg-base) 92%,#000);
