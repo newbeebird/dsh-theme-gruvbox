@@ -9,6 +9,18 @@
 
 ![预览](docs/preview.png)
 
+## 界面预览
+
+按各档配色绘制的示意图，不是真实截屏：
+
+| Dark Hard | Dark Medium |
+|---|---|
+| ![Dark Hard](docs/screenshots/dark-hard.png) | ![Dark Medium](docs/screenshots/dark-medium.png) |
+
+| Dark Soft | Material Soft |
+|---|---|
+| ![Dark Soft](docs/screenshots/dark-soft.png) | ![Material Soft](docs/screenshots/material-soft.png) |
+
 ## 特性
 
 - 4 个暗色档：Dark Hard / Dark Medium / Dark Soft / Material Soft
@@ -52,6 +64,7 @@ git clone https://github.com/newbeebird/dsh-theme-gruvbox.git
 - `v0.1.0` 初始发布：4 暗色档、语法选项、字体守卫
 - `v0.1.1` 代码区/卡片加深、设置页层色加深、README 预览与徽章
 - `v0.1.2` 思考中、轨迹、活动标签统一为品牌橙
+- `v0.1.3` 每个主题的界面预览图
 
 ## License
 
