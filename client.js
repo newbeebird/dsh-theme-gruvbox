@@ -175,6 +175,8 @@ html[data-dsh-gruvbox] body{
   --dsw-alias-trajectory-accent:var(--dsw-alias-brand-primary);
   --dsw-alias-state-business-primary:var(--dsw-alias-brand-primary);
 }
+html[data-dsh-gruvbox] .cm-peak-progress:not(.peak){--peak-color:#5f8a5a}
+html[data-dsh-gruvbox][data-dsh-gruvbox-variant="material-soft"] .cm-peak-progress:not(.peak){--peak-color:#6b8a63}
 html[data-dsh-gruvbox][data-dsh-gruvbox-syntax="classic"] body[data-ds-dark-theme]{
   --shiki-token-keyword:#fb4934;
   --shiki-token-string:#b8bb26;
