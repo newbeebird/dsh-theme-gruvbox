@@ -51,6 +51,7 @@ git clone https://github.com/newbeebird/dsh-theme-gruvbox.git
 
 - `v0.1.0` 初始发布：4 暗色档、语法选项、字体守卫
 - `v0.1.1` 代码区/卡片加深、设置页层色加深、README 预览与徽章
+- `v0.1.2` 思考中、轨迹、活动标签统一为品牌橙
 
 ## License
 
