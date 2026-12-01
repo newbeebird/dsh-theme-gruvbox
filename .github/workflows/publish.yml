@@ -18,6 +18,14 @@ jobs:
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
+      - name: Check tag matches package.json
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          pkg=$(node -p "require('./package.json').version")
+          if [ "$version" != "$pkg" ]; then
+            echo "tag $GITHUB_REF_NAME does not match package.json version $pkg"
+            exit 1
+          fi
       - name: Upgrade npm for Trusted Publishing
         run: npm install -g npm@latest
       - name: Publish to npm
