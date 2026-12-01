@@ -175,8 +175,8 @@ html[data-dsh-gruvbox] body{
   --dsw-alias-trajectory-accent:var(--dsw-alias-brand-primary);
   --dsw-alias-state-business-primary:var(--dsw-alias-brand-primary);
 }
-html[data-dsh-gruvbox] .cm-peak-progress:not(.peak){--peak-color:#5f8a5a}
-html[data-dsh-gruvbox][data-dsh-gruvbox-variant="material-soft"] .cm-peak-progress:not(.peak){--peak-color:#6b8a63}
+html[data-dsh-gruvbox] .cm-peak-progress:not(.peak){--peak-color:#8ec07c}
+html[data-dsh-gruvbox][data-dsh-gruvbox-variant="material-soft"] .cm-peak-progress:not(.peak){--peak-color:#89b482}
 html[data-dsh-gruvbox][data-dsh-gruvbox-syntax="classic"] body[data-ds-dark-theme]{
   --shiki-token-keyword:#fb4934;
   --shiki-token-string:#b8bb26;
@@ -369,7 +369,7 @@ html[data-dsh-gruvbox][data-dsh-gruvbox-syntax="material"] body[data-ds-dark-the
           // for a short window while the settings read-back settles.
           let lastFontSizes = sub.theme.getTheme()?.fontSizes
           let lastFontKeyAt = 0
-          let pluginActionAt = 0
+          let appearanceActionAt = 0
           let guardTimer = null
           const restoreIfNeeded = () => {
             let stored = null
@@ -391,19 +391,16 @@ html[data-dsh-gruvbox][data-dsh-gruvbox-syntax="material"] body[data-ds-dark-the
             const theme = THEMES.find(entry => entry.id === stored)
             const activeId = sub.theme.getTheme()?.active?.id
             if (theme !== undefined && activeId !== undefined && activeId !== theme.id) {
-              const recentPlugin = Date.now() - pluginActionAt < 3000
-              const recentFont = Date.now() - lastFontKeyAt < 3000
-              if (recentPlugin || recentFont) {
-                restoreIfNeeded()
+              // Only an explicit Appearance click may abandon Gruvbox. Any other
+              // fallback (plugin toggle, settings write-back, startup) restores it.
+              if (Date.now() - appearanceActionAt < 3000) {
+                try { localStorage.removeItem(STORAGE_KEY) } catch { /* storage unavailable */ }
+                document.documentElement.removeAttribute('data-dsh-gruvbox')
+                document.documentElement.removeAttribute('data-dsh-gruvbox-variant')
+                document.documentElement.removeAttribute('data-dsh-gruvbox-syntax')
                 return
               }
-              // The user switched to a built-in theme through Appearance:
-              // leave it alone and drop the Gruvbox decorations/stored choice
-              // so the built-in palette is not half-covered.
-              try { localStorage.removeItem(STORAGE_KEY) } catch { /* storage unavailable */ }
-              document.documentElement.removeAttribute('data-dsh-gruvbox')
-              document.documentElement.removeAttribute('data-dsh-gruvbox-variant')
-              document.documentElement.removeAttribute('data-dsh-gruvbox-syntax')
+              restoreIfNeeded()
               return
             }
             if (Date.now() - lastFontKeyAt < 3000) {
@@ -422,13 +419,10 @@ html[data-dsh-gruvbox][data-dsh-gruvbox-syntax="material"] body[data-ds-dark-the
           const onDocumentClick = (event) => {
             const target = event.target
             if (!(target instanceof Element)) return
-            const button = target.closest('button, [role="switch"], [role="checkbox"]')
-            if (button === null) return
-            const text = (button.textContent ?? '').trim().toLowerCase()
-            const inPluginArea = button.closest('[class*="plugin" i],[class*="market" i],[class*="discover" i],[class*="bundle" i]') !== null
-            const isSwitch = button.getAttribute('role') === 'switch' || button.getAttribute('role') === 'checkbox'
-            const isPluginAction = /(启用|禁用|安装|卸载|enable|disable|install|uninstall)/.test(text)
-            if (inPluginArea || isSwitch || isPluginAction) pluginActionAt = Date.now()
+            const control = target.closest('button, [role="switch"], [role="checkbox"], input, label')
+            if (control === null) return
+            const text = (control.textContent ?? '').trim().toLowerCase()
+            if (/(浅色|深色|跟随系统|light|dark|system)/.test(text)) appearanceActionAt = Date.now()
           }
           try { document.addEventListener('click', onDocumentClick, true) } catch { /* document unavailable */ }
           const onKeyDown = (event) => {
