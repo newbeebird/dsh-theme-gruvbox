@@ -1,7 +1,15 @@
 {
   "name": "dsh-theme-gruvbox",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "description": "Gruvbox warm retro themes for DeepSeek Harness: dark hard / medium / soft variants with a Settings switcher.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/newbeebird/dsh-theme-gruvbox.git"
+  },
+  "homepage": "https://github.com/newbeebird/dsh-theme-gruvbox#readme",
+  "bugs": {
+    "url": "https://github.com/newbeebird/dsh-theme-gruvbox/issues"
+  },
   "type": "module",
   "exports": {
     ".": "./index.js",
