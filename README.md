@@ -68,6 +68,7 @@ git clone https://github.com/newbeebird/dsh-theme-gruvbox.git
 - `v0.1.3` 每个主题的界面预览图
 - `v0.1.4` Credits 与非官方声明
 - `v0.1.5` 成本面板平价段改绿、设置开关保持主题、外观切换放行
+- `v0.1.6` 粗体字重 700、字体与界面微调
 
 ## License
 
