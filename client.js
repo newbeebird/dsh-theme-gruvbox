@@ -163,13 +163,13 @@ window.__ModuleLoader__.load({
 html[data-dsh-gruvbox]{color-scheme:dark}
 html[data-dsh-gruvbox] ::selection{background:rgba(189,111,62,.55);color:#fbf1c7}
 html[data-dsh-gruvbox] body{
-  --dsw-alias-markdown-code-block:color-mix(in srgb,var(--dsw-alias-bg-base) 88%,#000);
-  --dsw-alias-markdown-inline-code:color-mix(in srgb,var(--dsw-alias-bg-base) 94%,#000);
-  --dsw-alias-markdown-code-block-banner:color-mix(in srgb,var(--dsw-alias-bg-base) 90%,#000);
-  --dsw-alias-card-fill:color-mix(in srgb,var(--dsw-alias-bg-base) 88%,#000);
-  --dsw-alias-card-fill-hover:color-mix(in srgb,var(--dsw-alias-bg-base) 84%,#000);
-  --dsw-alias-card-tile-fill:color-mix(in srgb,var(--dsw-alias-bg-base) 88%,#000);
-  --dsw-alias-markdown-citation:color-mix(in srgb,var(--dsw-alias-bg-base) 88%,#000);
+  --dsw-alias-markdown-code-block:color-mix(in srgb,var(--dsw-alias-bg-base) 84%,#000);
+  --dsw-alias-markdown-inline-code:color-mix(in srgb,var(--dsw-alias-bg-base) 92%,#000);
+  --dsw-alias-markdown-code-block-banner:color-mix(in srgb,var(--dsw-alias-bg-base) 86%,#000);
+  --dsw-alias-card-fill:color-mix(in srgb,var(--dsw-alias-bg-base) 84%,#000);
+  --dsw-alias-card-fill-hover:color-mix(in srgb,var(--dsw-alias-bg-base) 80%,#000);
+  --dsw-alias-card-tile-fill:color-mix(in srgb,var(--dsw-alias-bg-base) 84%,#000);
+  --dsw-alias-markdown-citation:color-mix(in srgb,var(--dsw-alias-bg-base) 84%,#000);
 }
 html[data-dsh-gruvbox][data-dsh-gruvbox-syntax="classic"] body[data-ds-dark-theme]{
   --shiki-token-keyword:#fb4934;
