@@ -385,6 +385,16 @@ html[data-dsh-gruvbox][data-dsh-gruvbox-syntax="material"] body[data-ds-dark-the
             applySyntax(theme, syntaxPref)
           }
           const onThemeChange = () => {
+            // A plugin toggle or a settings write-back can replace the active
+            // theme with the built-in palette. Restore the stored Gruvbox theme
+            // whenever it was replaced, regardless of font-size changes.
+            let stored = null
+            try { stored = localStorage.getItem(STORAGE_KEY) } catch { /* storage unavailable */ }
+            const theme = THEMES.find(entry => entry.id === stored)
+            if (theme !== undefined && sub.theme.getTheme()?.active?.id !== theme.id) {
+              restoreIfNeeded()
+              return
+            }
             if (Date.now() - lastFontKeyAt < 3000) {
               restoreIfNeeded()
               return
