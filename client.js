@@ -170,6 +170,10 @@ html[data-dsh-gruvbox] body{
   --dsw-alias-card-fill-hover:color-mix(in srgb,var(--dsw-alias-bg-base) 80%,#000);
   --dsw-alias-card-tile-fill:color-mix(in srgb,var(--dsw-alias-bg-base) 84%,#000);
   --dsw-alias-markdown-citation:color-mix(in srgb,var(--dsw-alias-bg-base) 84%,#000);
+  --dsw-alias-label-deep-diving:var(--dsw-alias-brand-primary);
+  --dsw-alias-label-deep-diving-shimmer:color-mix(in srgb,var(--dsw-alias-brand-primary) 60%,#fff);
+  --dsw-alias-trajectory-accent:var(--dsw-alias-brand-primary);
+  --dsw-alias-state-business-primary:var(--dsw-alias-brand-primary);
 }
 html[data-dsh-gruvbox][data-dsh-gruvbox-syntax="classic"] body[data-ds-dark-theme]{
   --shiki-token-keyword:#fb4934;
