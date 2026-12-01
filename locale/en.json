@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Gruvbox themes",
+    "description": "Gruvbox warm retro themes for DSH: dark hard / medium / soft variants, switched from Settings, implemented with alias tokens only.",
+    "detail": "docs/DETAIL.md"
+  }
+}

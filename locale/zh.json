@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Gruvbox 主题",
+    "description": "Gruvbox 暖色复古主题：暗色 hard / medium / soft 三档，在设置页切换，纯 CSS 变量实现。",
+    "detail": "docs/DETAIL.md"
+  }
+}
