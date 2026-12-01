@@ -8,10 +8,10 @@
 
 | 主题 id | 名称 | 背景 | 面板 | 侧栏 |
 |---|---|---|---|---|
-| `gruvbox-dark-hard` | Dark Hard | `#1d2021` | `#282828` | `#282828` |
-| `gruvbox-dark` | Dark Medium | `#282828` | `#3c3836` | `#32302f` |
-| `gruvbox-dark-soft` | Dark Soft | `#32302f` | `#3c3836` | `#3c3836` |
-| `gruvbox-material-dark-soft` | Material Soft | `#32302f` | `#3c3836` | `#3c3836` |
+| `gruvbox-dark-hard` | Dark Hard | `#1d2021` | `#282828` | `#32302f` |
+| `gruvbox-dark` | Dark Medium | `#282828` | `#32302f` | `#3c3836` |
+| `gruvbox-dark-soft` | Dark Soft | `#32302f` | `#32302f` | `#3c3836` |
+| `gruvbox-material-dark-soft` | Material Soft | `#32302f` | `#32302f` | `#3c3836` |
 
 经典三档共用：
 
@@ -108,6 +108,7 @@ Ctrl/Cmd + `+`、`=`、`-`、`_` 调整字体时，DSH 会把字体写入内置�
 | `e2d3426` | 只提亮代码区 |
 | `8d0427c` | 代码区加深 + 文件编辑卡片对齐 |
 | `c597417` | 代码块 / 卡片最终加深到 84% |
+| `3d7a0f9` | 设置页 / 面板 / 嵌套面加深一档 |
 
 要回退：在 `Work/dsh-theme-gruvbox` 里 `git checkout <commit> -- client.js`，然后重新安装 bundle。
 
