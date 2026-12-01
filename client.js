@@ -371,6 +371,7 @@ html[data-dsh-gruvbox][data-dsh-gruvbox-syntax="material"] body[data-ds-dark-the
           let lastFontKeyAt = 0
           let appearanceActionAt = 0
           let guardTimer = null
+          let settingGuardTimer = null
           const restoreIfNeeded = () => {
             let stored = null
             try { stored = localStorage.getItem(STORAGE_KEY) } catch { /* storage unavailable */ }
@@ -416,13 +417,32 @@ html[data-dsh-gruvbox][data-dsh-gruvbox-syntax="material"] body[data-ds-dark-the
             if (!changed) return
             restoreIfNeeded()
           }
+          const startSettingGuard = () => {
+            restoreIfNeeded()
+            if (settingGuardTimer !== null) return
+            const started = Date.now()
+            settingGuardTimer = setInterval(() => {
+              restoreIfNeeded()
+              if (Date.now() - started > 3000) {
+                clearInterval(settingGuardTimer)
+                settingGuardTimer = null
+              }
+            }, 150)
+          }
           const onDocumentClick = (event) => {
             const target = event.target
             if (!(target instanceof Element)) return
             const control = target.closest('button, [role="switch"], [role="checkbox"], input, label')
             if (control === null) return
             const text = (control.textContent ?? '').trim().toLowerCase()
-            if (/(浅色|深色|跟随系统|light|dark|system)/.test(text)) appearanceActionAt = Date.now()
+            if (/(浅色|深色|跟随系统|light|dark|system)/.test(text)) {
+              appearanceActionAt = Date.now()
+              return
+            }
+            const isSwitch = control.matches('[role="switch"], [role="checkbox"], input[type="checkbox"]')
+            if (isSwitch || /(启用|禁用|开启|关闭|enable|disable)/.test(text)) {
+              startSettingGuard()
+            }
           }
           try { document.addEventListener('click', onDocumentClick, true) } catch { /* document unavailable */ }
           const onKeyDown = (event) => {
@@ -447,6 +467,7 @@ html[data-dsh-gruvbox][data-dsh-gruvbox-syntax="material"] body[data-ds-dark-the
             try { window.removeEventListener('keydown', onKeyDown, true) } catch { /* window unavailable */ }
             try { document.removeEventListener('click', onDocumentClick, true) } catch { /* document unavailable */ }
             if (guardTimer !== null) { clearInterval(guardTimer); guardTimer = null }
+            if (settingGuardTimer !== null) { clearInterval(settingGuardTimer); settingGuardTimer = null }
             if (typeof offTheme === 'function') { try { offTheme() } catch { /* already off */ } }
             for (const dispose of disposers) {
               try { dispose() } catch { /* already disposed */ }
