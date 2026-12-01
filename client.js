@@ -170,6 +170,16 @@ html[data-dsh-gruvbox] body{
   --dsw-alias-card-fill:color-mix(in srgb,var(--dsw-alias-bg-base) 86%,#000);
   --dsw-alias-markdown-citation:color-mix(in srgb,var(--dsw-alias-bg-base) 84%,#000);
 }
+html[data-dsh-gruvbox][data-dsh-gruvbox-variant="medium"] body,
+html[data-dsh-gruvbox][data-dsh-gruvbox-variant="soft"] body,
+html[data-dsh-gruvbox][data-dsh-gruvbox-variant="material-soft"] body{
+  --dsw-specific-input-major:color-mix(in srgb,var(--dsw-alias-bg-base) 96%,#000);
+  --dsw-alias-markdown-code-block:color-mix(in srgb,var(--dsw-alias-bg-base) 74%,#000);
+  --dsw-alias-markdown-inline-code:color-mix(in srgb,var(--dsw-alias-bg-base) 84%,#000);
+  --dsw-alias-markdown-code-block-banner:color-mix(in srgb,var(--dsw-alias-bg-base) 78%,#000);
+  --dsw-alias-card-fill:color-mix(in srgb,var(--dsw-alias-bg-base) 80%,#000);
+  --dsw-alias-markdown-citation:color-mix(in srgb,var(--dsw-alias-bg-base) 78%,#000);
+}
 html[data-dsh-gruvbox][data-dsh-gruvbox-syntax="classic"] body[data-ds-dark-theme]{
   --shiki-token-keyword:#fb4934;
   --shiki-token-string:#b8bb26;
