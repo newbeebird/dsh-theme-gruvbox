@@ -1,6 +1,13 @@
 # dsh-theme-gruvbox
 
+[![CI](https://github.com/newbeebird/dsh-theme-gruvbox/actions/workflows/ci.yml/badge.svg)](https://github.com/newbeebird/dsh-theme-gruvbox/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/newbeebird/dsh-theme-gruvbox)](https://github.com/newbeebird/dsh-theme-gruvbox/releases)
+[![License](https://img.shields.io/github/license/newbeebird/dsh-theme-gruvbox)](LICENSE)
+[![DSH](https://img.shields.io/badge/DSH-0.2.x-green)](https://github.com/newbeebird/dsh-theme-gruvbox)
+
 给 DeepSeek Harness 的 Gruvbox 暖色复古主题。Gruvbox 是 2012 年 Vim 社区的配色，底色偏暖，强调色是橙、黄、红、绿。
+
+![预览](docs/preview.png)
 
 ## 特性
 
@@ -13,7 +20,20 @@
 
 ## 安装
 
-在 DSH 插件管理器里把本目录作为 bundle 安装（`install_bundle`），刷新页面。本地使用不需要打包。
+### 从 Release（推荐）
+
+1. 打开 [Releases](https://github.com/newbeebird/dsh-theme-gruvbox/releases)，下载最新的 `dsh-theme-gruvbox-*.zip`；
+2. 解压；
+3. 在 DSH 插件管理器里把解压出来的 `dsh-theme-gruvbox` 目录作为 bundle 安装（`install_bundle`）；
+4. 刷新页面。
+
+### 从源码
+
+```sh
+git clone https://github.com/newbeebird/dsh-theme-gruvbox.git
+```
+
+然后把仓库目录作为 bundle 安装，刷新页面。本地使用不需要打包。
 
 ## 使用
 
@@ -29,17 +49,13 @@
 
 ## 版本记录
 
-- `f3b1d8c` 初始版
-- `ada27bc` 输入框亮、代码块深
-- `3a9f679` Medium/Soft 加深
-- `7226ec0` 回到最初组件默认
-- `e2d3426` 只提亮代码区
-- `8d0427c` 代码区加深、文件卡片对齐
-- `c597417` 代码块/卡片最终加深
-- `3d7a0f9` 设置页/面板/嵌套面加深
+- `v0.1.0` 初始发布：4 暗色档、语法选项、字体守卫
+- `v0.1.1` 代码区/卡片加深、设置页层色加深、README 预览与徽章
 
-详见 [docs/DETAIL.md](docs/DETAIL.md)。
+## License
+
+MIT，见 [LICENSE](LICENSE)。
 
 ## English
 
-Gruvbox warm retro themes for DeepSeek Harness: four dark variants, a Settings switcher, independent syntax-highlight options, and a Ctrl +/- font-resize guard. The composer keeps the DSH default surface; code blocks and file-edit cards are mixed slightly darker than the theme background. Alias-token only; static CSS; no animation or blur. Install this directory as a bundle and refresh the page. See `docs/DETAIL.md` for the palette and limits.
+Gruvbox warm retro themes for DeepSeek Harness: four dark variants, a Settings switcher, independent syntax-highlight options, and a Ctrl +/- font-resize guard. The composer keeps the DSH default surface; code blocks and file-edit cards are mixed slightly darker than the theme background. Alias-token only; static CSS; no animation or blur. See [docs/DETAIL.md](docs/DETAIL.md) for the palette and limits.
