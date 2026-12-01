@@ -163,7 +163,7 @@ window.__ModuleLoader__.load({
 html[data-dsh-gruvbox]{color-scheme:dark}
 html[data-dsh-gruvbox] ::selection{background:rgba(189,111,62,.55);color:#fbf1c7}
 html[data-dsh-gruvbox] body{
-  --dsw-specific-input-major:color-mix(in srgb,var(--dsw-alias-bg-base) 86%,#000);
+  --dsw-specific-input-major:var(--dsw-alias-bg-layer-1);
   --dsw-alias-markdown-code-block:color-mix(in srgb,var(--dsw-alias-bg-base) 80%,#000);
   --dsw-alias-markdown-inline-code:color-mix(in srgb,var(--dsw-alias-bg-base) 88%,#000);
   --dsw-alias-markdown-code-block-banner:color-mix(in srgb,var(--dsw-alias-bg-base) 84%,#000);
