@@ -179,6 +179,9 @@ html[data-dsh-gruvbox] body{
 }
 html[data-dsh-gruvbox] .cm-peak-progress:not(.peak){--peak-color:#a3d194}
 html[data-dsh-gruvbox][data-dsh-gruvbox-variant="material-soft"] .cm-peak-progress:not(.peak){--peak-color:#9fc98f}
+html[data-dsh-gruvbox] [class*="logo" i],
+html[data-dsh-gruvbox] [class*="wordmark" i],
+html[data-dsh-gruvbox] [class*="brand" i]{color:var(--dsw-alias-brand-primary)!important}
 html[data-dsh-gruvbox] :is(.cm-peak-strip,.cm-peak-classic):not(.peak) .cm-peak-low{background:#a3d194!important}
 html[data-dsh-gruvbox] :is(.cm-peak-strip,.cm-peak-classic):not(.peak) .cm-peak-track{background:color-mix(in srgb,#a3d194 18%,transparent)!important}
 html[data-dsh-gruvbox] :is(.cm-peak-strip,.cm-peak-classic):not(.peak) .cm-peak-chip,
