@@ -70,6 +70,7 @@ git clone https://github.com/newbeebird/dsh-theme-gruvbox.git
 - `v0.1.5` 成本面板平价段改绿、设置开关保持主题、外观切换放行
 - `v0.1.6` 粗体字重 700、字体与界面微调
 - `v0.1.7` 包元数据修正，支持 npm 发布
+- `v0.1.8` 测试 GitHub Actions Trusted Publishing 自动发布 npm
 
 ## License
 
