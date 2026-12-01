@@ -72,6 +72,7 @@ git clone https://github.com/newbeebird/dsh-theme-gruvbox.git
 - `v0.1.7` 包元数据修正，支持 npm 发布
 - `v0.1.8` 测试 GitHub Actions Trusted Publishing 自动发布 npm
 - `v0.1.9` 补 repository 元数据，修复 provenance 校验
+- `v0.1.10` GitHub Actions 自动建 Release
 
 ## License
 

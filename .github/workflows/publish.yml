@@ -6,7 +6,7 @@ on:
       - 'v*'
 
 permissions:
-  contents: read
+  contents: write
   id-token: write
 
 jobs:
@@ -20,5 +20,12 @@ jobs:
           registry-url: https://registry.npmjs.org
       - name: Upgrade npm for Trusted Publishing
         run: npm install -g npm@latest
-      - name: Publish
+      - name: Publish to npm
         run: npm publish --access public
+      - name: Create GitHub Release
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          git archive --format=zip -o "dsh-theme-gruvbox-${version}.zip" HEAD
+          gh release create "$GITHUB_REF_NAME" "dsh-theme-gruvbox-${version}.zip" --title "Gruvbox Theme $GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
