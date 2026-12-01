@@ -70,6 +70,12 @@ git clone https://github.com/newbeebird/dsh-theme-gruvbox.git
 
 MIT，见 [LICENSE](LICENSE)。
 
+## Credits
+
+配色灵感来自 [morhetz/gruvbox](https://github.com/morhetz/gruvbox)（MIT）。
+
+本项目是非官方主题，与原项目无隶属关系。
+
 ## English
 
 Gruvbox warm retro themes for DeepSeek Harness: four dark variants, a Settings switcher, independent syntax-highlight options, and a Ctrl +/- font-resize guard. The composer keeps the DSH default surface; code blocks and file-edit cards are mixed slightly darker than the theme background. Alias-token only; static CSS; no animation or blur. See [docs/DETAIL.md](docs/DETAIL.md) for the palette and limits.
