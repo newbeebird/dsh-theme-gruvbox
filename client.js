@@ -191,6 +191,7 @@ html[data-dsh-gruvbox] [data-composer-seat] button[class*="stop" i]{background:#
 html[data-dsh-gruvbox][data-dsh-gruvbox-variant="material-soft"] [data-composer-seat] button[class*="primary" i],
 html[data-dsh-gruvbox][data-dsh-gruvbox-variant="material-soft"] [data-composer-seat] button[class*="send" i],
 html[data-dsh-gruvbox][data-dsh-gruvbox-variant="material-soft"] [data-composer-seat] button[class*="stop" i]{background:#c96f2f!important}
+html[data-dsh-gruvbox] [data-composer-seat] button:disabled{background:var(--dsw-alias-bg-layer-2)!important;color:var(--dsw-alias-label-tertiary)!important}
 html[data-dsh-gruvbox] :is(.cm-peak-strip,.cm-peak-classic):not(.peak) .cm-peak-low{background:#a3d194!important}
 html[data-dsh-gruvbox] :is(.cm-peak-strip,.cm-peak-classic):not(.peak) .cm-peak-track{background:color-mix(in srgb,#a3d194 18%,transparent)!important}
 html[data-dsh-gruvbox] :is(.cm-peak-strip,.cm-peak-classic):not(.peak) .cm-peak-chip,
