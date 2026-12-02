@@ -181,16 +181,16 @@ html[data-dsh-gruvbox] .cm-peak-progress:not(.peak){--peak-color:#a3d194}
 html[data-dsh-gruvbox][data-dsh-gruvbox-variant="material-soft"] .cm-peak-progress:not(.peak){--peak-color:#9fc98f}
 html[data-dsh-gruvbox] [class*="logo" i],
 html[data-dsh-gruvbox] [class*="wordmark" i],
-html[data-dsh-gruvbox] [class*="brand" i]{color:#d65d0e!important}
+html[data-dsh-gruvbox] [class*="brand" i]{color:#ff9800!important}
 html[data-dsh-gruvbox][data-dsh-gruvbox-variant="material-soft"] [class*="logo" i],
 html[data-dsh-gruvbox][data-dsh-gruvbox-variant="material-soft"] [class*="wordmark" i],
-html[data-dsh-gruvbox][data-dsh-gruvbox-variant="material-soft"] [class*="brand" i]{color:#c96f2f!important}
+html[data-dsh-gruvbox][data-dsh-gruvbox-variant="material-soft"] [class*="brand" i]{color:#e78a4e!important}
 html[data-dsh-gruvbox] [data-composer-seat] button[class*="primary" i],
 html[data-dsh-gruvbox] [data-composer-seat] button[class*="send" i],
-html[data-dsh-gruvbox] [data-composer-seat] button[class*="stop" i]{background:#d65d0e!important;border-radius:8px!important}
+html[data-dsh-gruvbox] [data-composer-seat] button[class*="stop" i]{background:#d65d0e!important}
 html[data-dsh-gruvbox][data-dsh-gruvbox-variant="material-soft"] [data-composer-seat] button[class*="primary" i],
 html[data-dsh-gruvbox][data-dsh-gruvbox-variant="material-soft"] [data-composer-seat] button[class*="send" i],
-html[data-dsh-gruvbox][data-dsh-gruvbox-variant="material-soft"] [data-composer-seat] button[class*="stop" i]{background:#c96f2f!important;border-radius:8px!important}
+html[data-dsh-gruvbox][data-dsh-gruvbox-variant="material-soft"] [data-composer-seat] button[class*="stop" i]{background:#c96f2f!important}
 html[data-dsh-gruvbox] [data-composer-seat] button:disabled{background:#a84b0a!important;color:#f0c088!important}
 html[data-dsh-gruvbox][data-dsh-gruvbox-variant="material-soft"] [data-composer-seat] button:disabled{background:#9c5a28!important;color:#e8b58a!important}
 html[data-dsh-gruvbox] :is(.cm-peak-strip,.cm-peak-classic):not(.peak) .cm-peak-low{background:#a3d194!important}
