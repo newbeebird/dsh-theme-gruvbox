@@ -181,7 +181,10 @@ html[data-dsh-gruvbox] .cm-peak-progress:not(.peak){--peak-color:#a3d194}
 html[data-dsh-gruvbox][data-dsh-gruvbox-variant="material-soft"] .cm-peak-progress:not(.peak){--peak-color:#9fc98f}
 html[data-dsh-gruvbox] [class*="logo" i],
 html[data-dsh-gruvbox] [class*="wordmark" i],
-html[data-dsh-gruvbox] [class*="brand" i]{color:var(--dsw-alias-brand-primary)!important}
+html[data-dsh-gruvbox] [class*="brand" i]{color:#d65d0e!important}
+html[data-dsh-gruvbox][data-dsh-gruvbox-variant="material-soft"] [class*="logo" i],
+html[data-dsh-gruvbox][data-dsh-gruvbox-variant="material-soft"] [class*="wordmark" i],
+html[data-dsh-gruvbox][data-dsh-gruvbox-variant="material-soft"] [class*="brand" i]{color:#c96f2f!important}
 html[data-dsh-gruvbox] [data-composer-seat] button[class*="primary" i],
 html[data-dsh-gruvbox] [data-composer-seat] button[class*="send" i],
 html[data-dsh-gruvbox] [data-composer-seat] button[class*="stop" i]{background:#d65d0e!important}
