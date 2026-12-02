@@ -25,7 +25,6 @@ window.__ModuleLoader__.load({
     const NS = 'gruvbox-theme'
     const STORAGE_KEY = 'dsh-theme-gruvbox:active'
     const SYNTAX_KEY = 'dsh-theme-gruvbox:syntax'
-    const LOGO_KEY = 'dsh-theme-gruvbox:logo'
     const FG = '#ebdbb2'
     const FG2 = '#a89984'
 
@@ -99,10 +98,6 @@ window.__ModuleLoader__.load({
       'syntax.classic': 'Gruvbox 经典',
       'syntax.material': 'Gruvbox Material',
       'syntax.note': '只影响代码块配色；“跟随主题”会按当前色档自动选经典或 Material。',
-      'logo.title': '点亮品牌 Logo',
-      'logo.on': '已点亮',
-      'logo.off': '已关闭',
-      'logo.note': '把左上角 deepseek 字标和 HARNESS 徽章染成当前主题品牌色。',
       'variant.hard': 'Hard',
       'variant.medium': 'Medium',
       'variant.soft': 'Soft',
@@ -123,10 +118,6 @@ window.__ModuleLoader__.load({
       'syntax.classic': 'Gruvbox Classic',
       'syntax.material': 'Gruvbox Material',
       'syntax.note': 'Code-block colors only; Follow theme picks Classic or Material from the active variant.',
-      'logo.title': 'Tint brand logo',
-      'logo.on': 'On',
-      'logo.off': 'Off',
-      'logo.note': 'Tint the top-left deepseek wordmark and HARNESS badge with the theme brand color.',
       'variant.hard': 'Hard',
       'variant.medium': 'Medium',
       'variant.soft': 'Soft',
@@ -188,9 +179,9 @@ html[data-dsh-gruvbox] body{
 }
 html[data-dsh-gruvbox] .cm-peak-progress:not(.peak){--peak-color:#a3d194}
 html[data-dsh-gruvbox][data-dsh-gruvbox-variant="material-soft"] .cm-peak-progress:not(.peak){--peak-color:#9fc98f}
-html[data-dsh-gruvbox][data-dsh-gruvbox-logo="on"] [class*="logo" i],
-html[data-dsh-gruvbox][data-dsh-gruvbox-logo="on"] [class*="wordmark" i],
-html[data-dsh-gruvbox][data-dsh-gruvbox-logo="on"] [class*="brand" i]{color:var(--dsw-alias-brand-primary)!important}
+html[data-dsh-gruvbox] [class*="logo" i],
+html[data-dsh-gruvbox] [class*="wordmark" i],
+html[data-dsh-gruvbox] [class*="brand" i]{color:var(--dsw-alias-brand-primary)!important}
 html[data-dsh-gruvbox] :is(.cm-peak-strip,.cm-peak-classic):not(.peak) .cm-peak-low{background:#a3d194!important}
 html[data-dsh-gruvbox] :is(.cm-peak-strip,.cm-peak-classic):not(.peak) .cm-peak-track{background:color-mix(in srgb,#a3d194 18%,transparent)!important}
 html[data-dsh-gruvbox] :is(.cm-peak-strip,.cm-peak-classic):not(.peak) .cm-peak-chip,
@@ -255,16 +246,6 @@ html[data-dsh-gruvbox][data-dsh-gruvbox-syntax="material"] body[data-ds-dark-the
           return 'auto'
         }
       })
-      const [logoOn, setLogoOn] = React.useState(() => {
-        try { return localStorage.getItem(LOGO_KEY) !== 'off' } catch { return true }
-      })
-      const toggleLogo = () => {
-        const next = !logoOn
-        setLogoOn(next)
-        try { localStorage.setItem(LOGO_KEY, next ? 'on' : 'off') } catch { /* storage unavailable */ }
-        if (next) document.documentElement.setAttribute('data-dsh-gruvbox-logo', 'on')
-        else document.documentElement.removeAttribute('data-dsh-gruvbox-logo')
-      }
 
       const choose = (id) => {
         const service = getService()
@@ -305,7 +286,6 @@ html[data-dsh-gruvbox][data-dsh-gruvbox-syntax="material"] body[data-ds-dark-the
         document.documentElement.removeAttribute('data-dsh-gruvbox')
         document.documentElement.removeAttribute('data-dsh-gruvbox-variant')
         document.documentElement.removeAttribute('data-dsh-gruvbox-syntax')
-        document.documentElement.removeAttribute('data-dsh-gruvbox-logo')
         setActiveId('system')
       }
 
@@ -350,16 +330,6 @@ html[data-dsh-gruvbox][data-dsh-gruvbox-syntax="material"] body[data-ds-dark-the
               onClick: () => chooseSyntax(value),
             }, t(key))))),
         h('p', { className: 'gv-note' }, t('syntax.note')),
-        h('div', { className: 'gv-syntax' },
-          h('span', { className: 'gv-label' }, t('logo.title')),
-          h('div', { className: 'gv-options' },
-            h('button', {
-              type: 'button',
-              className: `gv-opt${logoOn ? ' is-active' : ''}`,
-              'aria-pressed': logoOn,
-              onClick: toggleLogo,
-            }, logoOn ? t('logo.on') : t('logo.off')))),
-        h('p', { className: 'gv-note' }, t('logo.note')),
         h('button', { type: 'button', className: 'gv-reset', onClick: reset }, t('builtin')),
         h('p', { className: 'gv-note' }, t('note')))
     }
@@ -404,10 +374,6 @@ html[data-dsh-gruvbox][data-dsh-gruvbox-syntax="material"] body[data-ds-dark-the
               try { syntaxPref = localStorage.getItem(SYNTAX_KEY) ?? 'auto' } catch { /* storage unavailable */ }
               applySyntax(restored, syntaxPref)
             }
-            let logoOn = true
-            try { logoOn = localStorage.getItem(LOGO_KEY) !== 'off' } catch { /* storage unavailable */ }
-            if (logoOn) document.documentElement.setAttribute('data-dsh-gruvbox-logo', 'on')
-            else document.documentElement.removeAttribute('data-dsh-gruvbox-logo')
           } catch { /* storage unavailable */ }
 
           // Ctrl +/- writes font sizes through the built-in settings scope; the
