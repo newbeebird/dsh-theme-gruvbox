@@ -223,6 +223,9 @@ html[data-dsh-gruvbox][data-dsh-gruvbox-syntax="material"] body[data-ds-dark-the
   --shiki-token-comment:#7c6f64;
   --shiki-token-link:#7daea3;
 }
+/* 会话列表里等待审批的状态点：StateDot[data-state="warning"] 的黄点改为品牌橙，仅限侧栏 */
+html[data-dsh-gruvbox] [data-sidebar-scrollport] [data-state="warning"]{color:#fe8019!important}
+html[data-dsh-gruvbox][data-dsh-gruvbox-variant="material-soft"] [data-sidebar-scrollport] [data-state="warning"]{color:#fe8019!important}
 /* dsh-deepseek-chat 顶部 CHAT / HARNESS 切换：插件把选中态写死成 #fff 白底，这里改成内嵌的橙色凹槽 */
 html[data-dsh-gruvbox] .dsh-chat-modes button[aria-pressed="true"]{
   background:linear-gradient(180deg,#b9500a 0%,#a84508 58%,#963c07 100%)!important;
