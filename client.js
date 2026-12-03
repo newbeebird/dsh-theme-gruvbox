@@ -223,6 +223,25 @@ html[data-dsh-gruvbox][data-dsh-gruvbox-syntax="material"] body[data-ds-dark-the
   --shiki-token-comment:#7c6f64;
   --shiki-token-link:#7daea3;
 }
+/* dsh-deepseek-chat 顶部 CHAT / HARNESS 切换：插件把选中态写死成 #fff 白底，这里改成内嵌的橙色凹槽 */
+html[data-dsh-gruvbox] .dsh-chat-modes button[aria-pressed="true"]{
+  background:linear-gradient(180deg,#b9500a 0%,#a84508 58%,#963c07 100%)!important;
+  color:#ffc27a!important;
+  text-shadow:0 -1px 0 rgba(0,0,0,.55)!important;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.42),inset 0 2px 6px rgba(0,0,0,.68),inset 0 -1px 0 rgba(255,255,255,.07),0 0 0 1px rgba(255,255,255,.04)!important;
+}
+html[data-dsh-gruvbox] .dsh-chat-modes button[aria-pressed="true"]:active{
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.5),inset 0 3px 9px rgba(0,0,0,.75),inset 0 -1px 0 rgba(255,255,255,.05),0 0 0 1px rgba(255,255,255,.03)!important;
+}
+html[data-dsh-gruvbox][data-dsh-gruvbox-variant="material-soft"] .dsh-chat-modes button[aria-pressed="true"]{
+  background:linear-gradient(180deg,#c9540f 0%,#b34d0d 58%,#a1440b 100%)!important;
+  color:#ffd0a0!important;
+  text-shadow:0 -1px 0 rgba(0,0,0,.5)!important;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.4),inset 0 2px 6px rgba(0,0,0,.62),inset 0 -1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(255,255,255,.05)!important;
+}
+html[data-dsh-gruvbox][data-dsh-gruvbox-variant="material-soft"] .dsh-chat-modes button[aria-pressed="true"]:active{
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.48),inset 0 3px 9px rgba(0,0,0,.7),inset 0 -1px 0 rgba(255,255,255,.06),0 0 0 1px rgba(255,255,255,.04)!important;
+}
 .gv-wrap{display:flex;flex-direction:column;gap:12px;max-width:720px;padding:4px 0 24px}
 .gv-title{margin:0;font-size:1.2em;font-weight:600}
 .gv-desc{margin:0;color:var(--dsw-alias-label-secondary);font-size:0.96em;line-height:1.5}

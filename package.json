@@ -1,6 +1,6 @@
 {
   "name": "dsh-theme-gruvbox",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "description": "Gruvbox warm retro themes for DeepSeek Harness: dark hard / medium / soft variants with a Settings switcher.",
   "repository": {
     "type": "git",
@@ -45,5 +45,8 @@
     "theme",
     "gruvbox"
   ],
+  "engines": {
+    "dsh": ">=0.2.1-0"
+  },
   "license": "MIT"
 }

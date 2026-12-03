@@ -74,6 +74,7 @@ git clone https://github.com/newbeebird/dsh-theme-gruvbox.git
 - `v0.1.9` 补 repository 元数据，修复 provenance 校验
 - `v0.1.10` GitHub Actions 自动建 Release
 - `v0.1.11` logo 与发送按钮统一 Gruvbox 亮橙
+- `v0.1.12` 声明 DSH 版本要求；适配 dsh-deepseek-chat 顶部 CHAT/HARNESS 开关配色
 
 ## License
 
