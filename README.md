@@ -7,19 +7,17 @@
 
 给 DeepSeek Harness 的 Gruvbox 暖色复古主题。Gruvbox 是 2012 年 Vim 社区的配色，底色偏暖，强调色是橙、黄、红、绿。
 
-![预览](docs/preview.png)
-
 ## 界面预览
 
-按各档配色绘制的示意图，不是真实截屏：
+真实界面截图（左侧工作区、会话列表与费用信息已打码）：
 
-| Dark Hard | Dark Medium |
+| 对话界面（Dark） | 三栏布局（Medium） |
 |---|---|
-| ![Dark Hard](docs/screenshots/dark-hard.png) | ![Dark Medium](docs/screenshots/dark-medium.png) |
+| ![对话界面](docs/screenshots/dark.png) | ![三栏布局](docs/screenshots/dark-medium.png) |
 
-| Dark Soft | Material Soft |
-|---|---|
-| ![Dark Soft](docs/screenshots/dark-soft.png) | ![Material Soft](docs/screenshots/material-soft.png) |
+| 设置页（Material Soft） |
+|---|
+| ![设置页](docs/screenshots/material-soft.png) |
 
 ## 特性
 
@@ -75,6 +73,7 @@ git clone https://github.com/newbeebird/dsh-theme-gruvbox.git
 - `v0.1.10` GitHub Actions 自动建 Release
 - `v0.1.11` logo 与发送按钮统一 Gruvbox 亮橙
 - `v0.1.12` 声明 DSH 版本要求；适配 dsh-deepseek-chat 顶部 CHAT/HARNESS 开关配色
+- `v0.1.13` README 换成三张真实界面截图
 
 ## License
 
