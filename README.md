@@ -58,6 +58,19 @@ git clone https://github.com/newbeebird/dsh-theme-gruvbox.git
 - 终端选中色保持 DSH / xterm 默认。
 - light 档已移除（多处偏白）。
 
+## 第三方插件适配
+
+主题会主动适配以下第三方插件。规则依赖插件自己的类名，插件改版后可能静默失效（那一块回到插件默认配色）：
+
+| 插件 | 适配内容 |
+|---|---|
+| `dsh-cost-meter` | 平价时段改 Gruvbox 绿（Material 档 `#9fc98f`）；峰时段保持插件原生橙。依赖 `.cm-peak-progress`、`.cm-peak-strip`、`.cm-peak-classic` 等类名。 |
+| `dsh-deepseek-chat` | CHAT / HARNESS 开关的选中态从插件写死的白底改成内嵌橙色凹槽。依赖 `.dsh-chat-modes button[aria-pressed]`。 |
+
+通用品牌选择器（`logo` / `wordmark` / `brand`）只作用于 DSH 自身，已用 `:not([class*="dsh-" i])` 排除以 `dsh-` 开头的第三方插件元素，避免把插件的品牌字也染成橙色。
+
+适配验证版本：`dsh-cost-meter 1.9.x`、`dsh-deepseek-chat 0.2.x / 0.3.x`。
+
 ## 版本记录
 
 - `v0.1.0` 初始发布：4 暗色档、语法选项、字体守卫
@@ -74,6 +87,7 @@ git clone https://github.com/newbeebird/dsh-theme-gruvbox.git
 - `v0.1.11` logo 与发送按钮统一 Gruvbox 亮橙
 - `v0.1.12` 声明 DSH 版本要求；适配 dsh-deepseek-chat 顶部 CHAT/HARNESS 开关配色
 - `v0.1.13` README 换成三张真实界面截图
+- `v0.1.14` 主按钮统一 Gruvbox 橙；品牌选择器收窄到 DSH 自身；文档补充第三方插件适配清单
 
 ## License
 

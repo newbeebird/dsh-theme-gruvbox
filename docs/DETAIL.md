@@ -47,6 +47,20 @@ Material Soft：
 - 细条 / 分段：峰段保持原生橙，平价段绿色；marker 是当前时间；
 - 预算条不使用峰谷色，保持品牌橙。
 
+## 第三方插件适配
+
+主题对以下第三方插件有显式覆盖。这些类名是插件的内部实现，不是公开接口；插件改类名后规则会静默失效（不报错，那一块回到插件默认配色）。
+
+| 插件 | 选择器 | 覆盖 |
+|---|---|---|
+| `dsh-cost-meter` | `.cm-peak-progress:not(.peak)` | `--peak-color` 平价色：`#a3d194`，Material 档 `#9fc98f` |
+| `dsh-cost-meter` | `:is(.cm-peak-strip,.cm-peak-classic):not(.peak)` 下的 `.cm-peak-low`、`.cm-peak-track`、`.cm-peak-chip`、`.cm-peak-classic-chip` | 平价段绿色；`.peak` 峰时段不动，保持插件原生橙 |
+| `dsh-deepseek-chat` | `.dsh-chat-modes button[aria-pressed="true"]` 及 `:active` | 插件默认写死白底，这里改成内嵌橙色凹槽：`#b9500a → #a84508 → #963c07`、文字 `#ffc27a`；Material 档 `#c9540f → #b34d0d → #a1440b`、文字 `#ffd0a0` |
+
+通用品牌选择器 `[class*="logo"|"wordmark"|"brand"]` 加了 `:not([class*="dsh-" i])`：只命中 DSH 自身品牌组件，类名以 `dsh-` 开头的第三方插件元素（如 `dsh-chat-brand-name`）被排除。
+
+已验证版本：`dsh-cost-meter 1.9.x`、`dsh-deepseek-chat 0.2.x / 0.3.x`。
+
 ## 安装与卸载
 
 - 安装：在 DSH 插件管理器里把本目录作为 bundle 安装（`install_bundle`），然后刷新页面。
