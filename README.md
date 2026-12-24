@@ -7,6 +7,8 @@
 
 给 DeepSeek Harness 的 Gruvbox 暖色复古主题。Gruvbox 是 2012 年 Vim 社区的配色，底色偏暖，强调色是橙、黄、红、绿。
 
+![Gruvbox 主题介绍](docs/theme-banner.png)
+
 ## 界面预览
 
 真实界面截图（左侧工作区、会话列表与费用信息已打码）：

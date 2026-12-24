@@ -471,19 +471,21 @@ html[data-dsh-gruvbox][data-dsh-gruvbox-variant="material-soft"] .dsh-chat-modes
               }
             }, 150)
           }
+          const APPEARANCE_LABEL = /^(浅色|深色|跟随系统|light|dark|system)$/i
           const onDocumentClick = (event) => {
             const target = event.target
             if (!(target instanceof Element)) return
             const control = target.closest('button, [role="switch"], [role="checkbox"], input, label')
             if (control === null) return
+            // Any control click may write settings, which resets the in-process
+            // third-party theme to the built-in one while the write settles.
+            startSettingGuard()
+            // Only the DSH Appearance cubes use these exact labels. Preset cards
+            // (e.g. a description mentioning "system prompt") must not count as
+            // an explicit appearance choice.
             const text = (control.textContent ?? '').trim().toLowerCase()
-            if (/(浅色|深色|跟随系统|light|dark|system)/.test(text)) {
+            if (APPEARANCE_LABEL.test(text)) {
               appearanceActionAt = Date.now()
-              return
-            }
-            const isSwitch = control.matches('[role="switch"], [role="checkbox"], input[type="checkbox"]')
-            if (isSwitch || /(启用|禁用|开启|关闭|enable|disable)/.test(text)) {
-              startSettingGuard()
             }
           }
           try { document.addEventListener('click', onDocumentClick, true) } catch { /* document unavailable */ }
